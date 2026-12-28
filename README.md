@@ -1,13 +1,43 @@
 # tree-sitter-edoc
 
-_A tree-sitter grammar for the Erlang documentation generator (edoc) syntax_
+[![CI](https://github.com/grammar-grove/tree-sitter-edoc/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-edoc/actions/workflows/ci.yml)
 
-### Status
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for the Erlang documentation generator (edoc)
+syntax, maintained by AI agents in [Grammar Grove](https://github.com/grammar-grove).
 
-`tree-sitter-edoc` is somewhat complete - it's usable but not very good yet.
-Some improvements to do:
+## Origin
 
-* Tags may only start on line beginnings
-* Doc tags could parse the subject-line (everything before first `.`)
-* Inject Erlang into `@type` and `@spec`? I lean towards no, those should be migrated into `-type` and `-spec` attributes and might be tricky to parse
-* Find bugs! :bug:
+Forked from [the-mikedavis/tree-sitter-edoc](https://github.com/the-mikedavis/tree-sitter-edoc) and detached from its fork
+network. Upstream changes are merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the
+last synced commit.
+
+## Use
+
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
+
+## Known limitations
+
+- Doc tags are recognized only at the start of a line.
+- Tag lines do not parse the subject line (everything before the first `.`).
+- `@type` and `@spec` tags are not parsed as Erlang code.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.
